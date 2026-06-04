@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Game Đoán Số</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #2525a7;
+            color: white;
+            padding: 50px;
+        }
+        h1 {color: #e94560;}
+        input {
+            padding: 10px;
+            font-size: 18px;
+            margin: 10px;
+            width: 100px;
+            border: none;
+            border-radius: 8px;
+            text-align: center;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            background: #e94560;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .thong_bao {
+            font-size: 24px;
+            margin: 20px;
+            color: #f5a623;
+        }
+        .luot_choi { font-size: 18px; color: #aaa; }
+    </style>
+</head>
+<body>
+    <h1>Game Đoán Số</h1>
+    <p class="luot_choi">Bạn còn <b>{{ luot_con_lai }}</b> lượt chơi</p>
+    <p class="thong_bao">{{ thong_bao }}</p>
+
+    {% if not ket_thuc %}
+    <form method="post">
+        <input type="number" name="doan_so" min="1" max="100" required>
+        <br><br>
+        <button type="submit">Đoán</button>
+    </form>
+    {% else %}
+    <form method="post">
+        <button type="submit" name="choi_lai" value="1">Chơi Lại</button>
+    </form>
+    {% endif %}
+</body>
+</html>
